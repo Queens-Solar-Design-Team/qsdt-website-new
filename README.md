@@ -50,7 +50,7 @@ Create `.env.local` in the project root. Never commit it; `.env*` is git-ignored
 | --- | --- |
 | Framework | Next.js 16 (App Router), `output: 'standalone'` |
 | UI | React 19, Tailwind CSS 3.4 |
-| Fonts | Fraunces (headings), Jost (nav, buttons, labels), Raleway (home hero title), Inter (body), all via `next/font/google` |
+| Fonts | Raleway (headings), Jost (nav, buttons, labels), Inter (body), all via `next/font/google` |
 | Charts | Recharts 2 (dashboard) |
 | Animation | GSAP 3 (About page text reveal) |
 | Database | MongoDB Atlas (free M0 tier, 512 MB) via the official `mongodb` driver |
@@ -173,7 +173,7 @@ The look is calm and photo-led: big photography, restrained colour, and wide-tra
 
 The hero titles use a warmer gold, `#f8d26a`. The older `solar-*` green tokens are still used by the inner pages that haven't been restyled yet (About, QSEC body, Projects, Education, Dashboard).
 
-**Type:** Fraunces (`font-heading`) for titles, section headings and large numbers; Jost (`font-display`) for navigation, buttons and small uppercase labels; Raleway (`font-raleway`) for the team name in the home hero; Inter for body text.
+**Type:** Raleway (`font-heading`) for titles, the hero, section headings and large numbers (it replaced Fraunces on 29 Nov 2026); Jost (`font-display`) for navigation, buttons and small uppercase labels; Inter for body text.
 
 **Hero treatment** (home and QSEC pages): the photo, then a neutral dark gradient, then warm amber shading at the left and right edges (home page: wide screens only), then gold text. Keep the two heroes in step if you change one.
 

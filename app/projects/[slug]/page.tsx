@@ -259,10 +259,7 @@ export default function ProjectDetail() {
                 Want to know more about this project or get involved? Contact us!
               </p>
               <div className="flex gap-4 justify-center">
-                <a 
-                  href="mailto:director.qsdt@engsoc.queensu.ca" 
-                  className="bg-gold text-dark-navy px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg"
-                >
+                <EmailLink className="inline-block bg-gold text-dark-navy px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg">
                   Contact Us
                 </EmailLink>
                 <Link 

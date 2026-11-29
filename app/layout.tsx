@@ -1,15 +1,13 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter, Jost, Fraunces, Raleway } from 'next/font/google'
+import { Inter, Jost, Raleway } from 'next/font/google'
 import { CONTACT_EMAIL, OTHER_NAMES, SHORT_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from '@/lib/site'
 
-import { Raleway } from "next/font/google";
-
 const inter = Inter({ subsets: ['latin'] })
-// Sans for nav, buttons and small labels (see docs/design-direction.md)
+// Sans for nav, buttons and small labels
 const jost = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-display' })
-// Serif for the hero title, tagline (italic), section titles and big numbers
-
+// Headings everywhere (`font-heading`): hero title, tagline (italic), section titles,
+// big numbers. Raleway replaced Fraunces on 29 Nov 2026.
 const raleway = Raleway({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -83,13 +81,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} ${jost.variable} ${fraunces.variable} ${raleway.variable}`}>
+      <body className={`${inter.className} ${jost.variable} ${raleway.variable}`}>
         <script
           type="application/ld+json"
           // Escape "<" so no value can close the script tag early
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
-      <body className={`${inter.className} ${jost.variable} ${raleway.variable}`}>
         {children}
       </body>
     </html>

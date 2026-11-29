@@ -8,9 +8,8 @@ module.exports = {
     extend: {
       fontFamily: {
         display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-heading)', 'ui-serif', 'Georgia', 'serif'],
-        raleway: ['var(--font-raleway)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-heading)', 'Raleway', 'sans-serif'],
+        // Raleway (app/layout.tsx); used for all headings
+        heading: ['var(--font-heading)', 'Raleway', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
           // Navy and Gold Colors

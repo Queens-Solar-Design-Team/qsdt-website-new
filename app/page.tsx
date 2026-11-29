@@ -66,7 +66,7 @@ export default function Home() {
 
           <div className="relative z-10 px-6 text-center">
             <h1
-              className="hero-in font-raleway font-light uppercase leading-[1.1] tracking-[0.08em] text-[2.1rem] sm:text-5xl lg:text-6xl xl:text-7xl text-[#f8d26a] [text-wrap:balance] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
+              className="hero-in font-heading font-light uppercase leading-[1.1] tracking-[0.08em] text-[2.1rem] sm:text-5xl lg:text-6xl xl:text-7xl text-[#f8d26a] [text-wrap:balance] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
               style={{ animationDelay: '0.1s' }}
             >
               Queen&rsquo;s Solar Design Team
