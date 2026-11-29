@@ -31,6 +31,13 @@ export function clean(kind: Kind, input: any): { data?: Record<string, any>; err
     if (v.length > MAX_TEXT) return { error: `Text too long (max ${MAX_TEXT} characters)` }
     if (v.startsWith('data:')) return { error: 'Files can\'t be embedded. Use an image link.' }
   }
+  // Image links: a file on this site ("/images/...") or a secure web link ("https://...")
+  const imageLinks = [out.image_url ?? '', ...(out.images ?? [])].map((v: string) => v.trim()).filter(Boolean)
+  for (const v of imageLinks) {
+    if (!(v.startsWith('https://') || (v.startsWith('/') && !v.startsWith('//')))) {
+      return { error: `Image links must start with https:// or /images/ (got "${v.slice(0, 60)}")` }
+    }
+  }
   return { data: out }
 }
 

@@ -2,6 +2,7 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import EmailLink from '@/components/EmailLink'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -487,12 +488,9 @@ export default function QSEC() {
                   Interested in learning more about the Queen's Solar Education Center? Want to schedule a tour or get involved in the project?
                 </p>
                 <div className="text-center">
-                  <a 
-                    href="mailto:director.qsdt@engsoc.queensu.ca" 
-                    className="inline-block bg-solar-green text-white px-8 py-3 rounded-lg font-semibold hover:bg-solar-dark-green transition shadow-lg hover:shadow-xl"
-                  >
+                  <EmailLink className="inline-block bg-solar-green text-white px-8 py-3 rounded-lg font-semibold hover:bg-solar-dark-green transition shadow-lg hover:shadow-xl">
                     Contact Us
-                  </a>
+                  </EmailLink>
                 </div>
               </div>
 

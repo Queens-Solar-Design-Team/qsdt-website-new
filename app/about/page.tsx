@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import EmailLink from "@/components/EmailLink";
 import EventCalendar from "@/components/EventCalendar";
 import Image from "next/image";
 
@@ -298,12 +299,7 @@ export default function About() {
           </p>
           <p className="text-lg text-gray-700">
             Contact us at{" "}
-            <a
-              href="mailto:director.qsdt@engsoc.queensu.ca"
-              className="text-navy hover:text-dark-na hover:underline font-semibold"
-            >
-              director.qsdt@engsoc.queensu.ca
-            </a>{" "}
+            <EmailLink className="text-navy hover:text-dark-navy hover:underline font-semibold" />{" "}
             or visit our team page to learn more.
           </p>
         </section>

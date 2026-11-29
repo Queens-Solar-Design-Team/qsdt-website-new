@@ -19,7 +19,7 @@ import { PAGES } from '@/lib/site'
 // own folders, and the generated SEO files
 const RESERVED = new Set([
   ...PAGES.map((p) => p.href.split('/')[1]).filter(Boolean),
-  'admin', 'api', '_next', 'images', 'favicon.ico', 'opengraph-image', 'twitter-image',
+  'admin', 'api', '_next', 'images', 'favicon.ico', 'icon', 'apple-icon', 'opengraph-image', 'twitter-image',
   'sitemap', 'robots', '404-not-found',
 ])
 

@@ -89,6 +89,8 @@ export default function ContentEditor({ kind, onChange }: { kind: Kind; onChange
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ item: body }),
     })
+    // Sessions end after 8 hours; say so instead of a bare "Unauthorized"
+    if (r.status === 401) return { ok: false, error: 'Your login has expired. Reload the page and log in again. (Copy your changes first.)' }
     return { ok: r.ok, ...(await r.json()) }
   }
 
