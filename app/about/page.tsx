@@ -125,8 +125,13 @@ export default function About() {
                 <p className="text-lg leading-relaxed text-gray-700">
                   The Solar Design Team's new mission is to build a net zero,
                   solar home as part of the U.S. Department of Energy's{" "}
-                  <strong className="text-dark-navy">Solar Decathlon</strong> in
-                  Washington, D.C. Today, we've evolved to focus on broader
+                  <strong className="text-solar-dark-green">
+                    Solar Decathlon
+                  </strong>{" "}
+                  in Washington, D.C.
+                </p>
+                <p className="text-lg text-gray-700 mb-4 h-auto">
+                  Today, we've evolved to focus on broader
                   solar energy applications, including the construction of fully
                   autonomous homes like the Queen's Solar Education Center and
                   various solar-powered projects. While our focus has expanded,
