@@ -3,18 +3,18 @@ import type { Metadata } from 'next'
 import { Inter, Jost, Fraunces, Raleway } from 'next/font/google'
 import { CONTACT_EMAIL, OTHER_NAMES, SHORT_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from '@/lib/site'
 
+import { Raleway } from "next/font/google";
+
 const inter = Inter({ subsets: ['latin'] })
 // Sans for nav, buttons and small labels (see docs/design-direction.md)
 const jost = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-display' })
 // Serif for the hero title, tagline (italic), section titles and big numbers
-const fraunces = Fraunces({
+
+const raleway = Raleway({
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
   variable: '--font-heading',
-})
-// Sans for the team name in the home-page hero (`font-raleway`)
-const raleway = Raleway({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-raleway' })
+});
 
 export const metadata: Metadata = {
   // Lets Next turn relative URLs (sitemap, Open Graph) into full ones
@@ -89,6 +89,7 @@ export default function RootLayout({
           // Escape "<" so no value can close the script tag early
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
+      <body className={`${inter.className} ${jost.variable} ${raleway.variable}`}>
         {children}
       </body>
     </html>

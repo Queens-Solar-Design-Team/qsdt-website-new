@@ -74,7 +74,7 @@ export default function ProjectDetail() {
         <main className="min-h-screen py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-solar-green to-earth-green bg-clip-text text-transparent mb-4">Loading...</h1>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-navy to-light-navy bg-clip-text text-transparent mb-4">Loading...</h1>
               <p className="text-lg text-gray-600">Fetching project details...</p>
             </div>
           </div>
@@ -91,9 +91,9 @@ export default function ProjectDetail() {
         <main className="min-h-screen py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-solar-green to-earth-green bg-clip-text text-transparent mb-4">Project Not Found</h1>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-navy to-dark-navy bg-clip-text text-transparent mb-4">Project Not Found</h1>
               <p className="text-lg text-gray-700 mb-8">{error || 'The project you\'re looking for doesn\'t exist.'}</p>
-              <Link href="/projects" className="text-solar-green hover:text-solar-dark-green hover:underline">
+              <Link href="/projects" className="text-navy hover:text-dark-navy hover:underline">
                 ← Back to Projects
               </Link>
             </div>
@@ -113,7 +113,7 @@ export default function ProjectDetail() {
             {/* Back Button */}
             <Link 
               href="/projects" 
-              className="inline-flex items-center text-solar-dark-green hover:text-solar-green mb-8 transition"
+              className="inline-flex items-center text-dark-navy hover:text-navy mb-8 transition"
             >
               <span className="mr-2">←</span>
               Back to Projects
@@ -123,7 +123,7 @@ export default function ProjectDetail() {
             <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h1 className="text-4xl font-bold bg-gradient-to-r from-solar-green to-earth-green bg-clip-text text-transparent mb-4">{project.title}</h1>
+                  <h1 className="text-4xl font-bold bg-gradient-to-r from-navy to-dark-navy bg-clip-text text-transparent mb-4">{project.title}</h1>
                   <div className="flex gap-3 items-center">
                     <span className={`px-4 py-2 rounded ${
                       project.status === 'completed' ? 'bg-green-100 text-green-800' :
@@ -143,7 +143,7 @@ export default function ProjectDetail() {
             {/* Project Images */}
             {project.images && project.images.length > 0 && (
               <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-                <h2 className="text-2xl font-bold text-solar-dark-green mb-6">Gallery</h2>
+                <h2 className="text-2xl font-bold text-dark-navy mb-6">Gallery</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {project.images.map((image, index) => (
                     <div 
@@ -244,7 +244,7 @@ export default function ProjectDetail() {
 
             {/* Project Description */}
             <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-              <h2 className="text-2xl font-bold text-solar-dark-green mb-6">About This Project</h2>
+              <h2 className="text-2xl font-bold text-dark-navy mb-6">About This Project</h2>
               <div className="prose prose-lg max-w-none">
                 <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-line">
                   {project.description}
@@ -253,18 +253,21 @@ export default function ProjectDetail() {
             </div>
 
             {/* Call to Action */}
-            <div className="bg-gradient-to-r from-solar-green via-earth-green to-sustainability text-white rounded-lg p-8 text-center shadow-xl">
+            <div className="bg-gradient-to-r from-dark-navy via-light-navy to-dark-navy text-white rounded-lg p-8 text-center shadow-xl">
               <h2 className="text-2xl font-bold mb-4">Interested in Learning More?</h2>
               <p className="text-lg mb-6">
                 Want to know more about this project or get involved? Contact us!
               </p>
               <div className="flex gap-4 justify-center">
-                <EmailLink className="inline-block bg-solar-yellow text-solar-dark-green px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg">
+                <a 
+                  href="mailto:director.qsdt@engsoc.queensu.ca" 
+                  className="bg-gold text-dark-navy px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg"
+                >
                   Contact Us
                 </EmailLink>
                 <Link 
                   href="/projects" 
-                  className="border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-solar-dark-green transition backdrop-blur-sm bg-white/10"
+                  className="border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-dark-navy transition backdrop-blur-sm bg-white/10"
                 >
                   View All Projects
                 </Link>

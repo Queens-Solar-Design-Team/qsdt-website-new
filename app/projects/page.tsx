@@ -51,7 +51,7 @@ export default function Projects() {
         <main className="min-h-screen py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto text-center">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-solar-green to-earth-green bg-clip-text text-transparent mb-8">Our Projects</h1>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-navy to-dark-navy bg-clip-text text-transparent mb-8">Our Projects</h1>
               <p className="text-lg text-gray-600">Loading projects...</p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function Projects() {
         <main className="min-h-screen py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto text-center">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-solar-green to-earth-green bg-clip-text text-transparent mb-8">Our Projects</h1>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-navy to-dark-navy bg-clip-text text-transparent mb-8">Our Projects</h1>
               <p className="text-lg text-red-600 mb-4">{error}</p>
               <button
                 onClick={() => window.location.reload()}
@@ -109,7 +109,7 @@ export default function Projects() {
                     className="block bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition cursor-pointer"
                   >
                     <div className="flex justify-between items-start mb-4">
-                      <h2 className="text-2xl font-bold text-solar-dark-green">{project.title}</h2>
+                      <h2 className="text-2xl font-bold text-dark-navy">{project.title}</h2>
                       <div className="flex gap-2">
                         <span className={`px-3 py-1 rounded ${
                           project.status === 'completed' ? 'bg-green-100 text-green-800' :
@@ -124,19 +124,19 @@ export default function Projects() {
                       </div>
                     </div>
                     <p className="text-lg text-gray-700">{project.short_description}</p>
-                    <p className="text-solar-green mt-4 font-semibold hover:text-solar-dark-green transition">Learn more →</p>
+                    <p className="text-navy mt-4 font-semibold hover:text-dark-navy transition">Learn more →</p>
                   </Link>
                 ))}
               </div>
             )}
 
-            <div className="mt-12 bg-gradient-to-r from-solar-green via-earth-green to-sustainability text-white p-8 rounded-lg shadow-xl">
+            <div className="mt-12 bg-gradient-to-r from-dark-navy via-navy to-light-navy text-white p-8 rounded-lg shadow-xl">
               <h2 className="text-2xl font-bold mb-4">Project Sponsorship</h2>
               <p className="text-lg mb-4">
                 Our projects are made possible through the generous support of sponsors and the Queen's University community.
               </p>
               <p className="text-lg">
-                Interested in sponsoring a project? Contact us at <EmailLink className="text-solar-yellow hover:underline font-semibold" />
+                Interested in sponsoring a project? Contact us at <a href="mailto:director.qsdt@engsoc.queensu.ca" className="text-gold hover:underline font-semibold">director.qsdt@engsoc.queensu.ca</a>
               </p>
             </div>
           </div>
