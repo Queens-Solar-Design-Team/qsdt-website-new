@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import SponsorBanner from '@/components/SponsorBanner'
-import { CONTACT_EMAIL, PAGES, SOCIALS } from '@/lib/site'
+import EmailLink from '@/components/EmailLink'
+import { PAGES, SOCIALS } from '@/lib/site'
 
 // The page links and social links come from lib/site.ts (shared with the sitemap
 // and structured data). Edit them there; see "Updating content" in README.md.
@@ -36,12 +37,7 @@ export default function Footer() {
                 <p className="mt-1.5 text-sm leading-relaxed text-white/60">
                   Queen&rsquo;s University, Kingston, Ontario
                 </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex min-h-10 items-center break-all text-sm text-white/80 transition-colors hover:text-gold"
-                >
-                  {CONTACT_EMAIL}
-                </a>
+                <EmailLink className="inline-flex min-h-10 items-center break-all text-sm text-white/80 transition-colors hover:text-gold" />
               </div>
             </div>
 

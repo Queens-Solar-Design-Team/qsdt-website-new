@@ -2,29 +2,31 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { team } from '@/data/team'
+import JoinMenu from '@/components/JoinMenu'
 import { projects } from '@/data/projects'
 
 // The three photos on the home page, top to bottom. To swap one, put the file in
 // public/images/ and change the path here (see docs/photos.md for the shortlist).
 const IMAGES = {
-  // 1. Hero: the full-screen photo behind the title and JOIN button. Kept as qsec.jpg
-  //    (the golden-hour tower shot was considered and decided against, 24 Nov 2026).
-  hero: { src: '/images/qsec.jpg', alt: "The Queen's Solar Education Centre with its rooftop solar panels" },
-  // 2. "Who we are" section: QSEC's rooftop solar array under the sun (photo 16). Portrait, shown in a 4:5 frame.
-  whoWeAre: {
-    src: '/images/rooftop-solar.jpg',
-    alt: "QSEC's rooftop solar panels in full sun, with campus behind",
+  // 1. Hero: the full-screen photo behind the title and JOIN button. QSEC as it is now,
+  //    with the wrap-around glass railing and the solar thermal collector on the front
+  //    wall (replaced qsec.jpg, which predates both, 29 Nov 2026).
+  hero: {
+    src: '/images/qsec-railing-solar-thermal.jpg',
+    alt: "The Queen's Solar Education Centre, with rooftop solar panels, a solar thermal collector on its front wall and a glass railing around the deck",
   },
-  // 3. "The Solar Education Centre" section.
-  qsec: { src: '/images/project-images/OGWS-1.jpeg', alt: 'Rainwater collection piping running along the side of QSEC' },
+  // 2. "Who we are" section: the 2026–27 executive team on a rooftop. Landscape, 4:3 frame.
+  whoWeAre: { src: '/images/exec-team-2026.jpg', alt: "The 2026–27 Queen's Solar Design Team executive team" },
+  // 3. "The Solar Education Centre" section: QSEC's rooftop solar array (photo 16). Portrait, 4:5 frame.
+  qsec: { src: '/images/rooftop-solar.jpg', alt: "QSEC's rooftop solar panels in full sun, with campus behind" },
 }
 
 const activeProjects = projects.filter((p) => p.status === 'in_progress').length
 
 const facts = [
   { value: '1988', label: 'Founded' },
-  { value: String(team.length), label: 'Team members' },
+  // All members, not just the executives listed on /team. Update by hand.
+  { value: '50+', label: 'Team members' },
   { value: String(activeProjects), label: 'Active projects' },
 ]
 
@@ -40,26 +42,31 @@ export default function Home() {
     <>
       <Navbar overlay />
       <main>
-        {/* Hero */}
-        <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden text-white">
+        {/* Hero. The text sits in the lower third, over the plain parking lot, so it doesn't
+            cover the house, its railing or the solar thermal collector. */}
+        <section className="relative flex min-h-[100svh] flex-col items-center justify-end overflow-hidden pb-[max(6rem,12svh)] text-white">
           <Image
             src={IMAGES.hero.src}
             alt={IMAGES.hero.alt}
             fill
             priority
             sizes="100vw"
-            // Phones: shift the crop left so the rooftop panels stay in frame
-            className="object-cover object-[30%_45%] md:object-[center_45%]"
+            // Phones: keep the house (and the collector between its windows) in the narrow crop.
+            // Wide screens: trim the parking lot rather than the sky.
+            className="object-cover object-[44%_50%] md:object-[center_55%]"
           />
-          {/* Neutral darken so the gold type reads; heavier at top (nav) and bottom */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/50" />
-          {/* Warm amber at the sides, so the gold title and button belong to the picture */}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(150,92,10,0.7)_0%,rgba(150,92,10,0)_28%,rgba(150,92,10,0)_72%,rgba(150,92,10,0.7)_100%)] mix-blend-multiply" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(242,183,5,0.22)_0%,rgba(242,183,5,0)_22%,rgba(242,183,5,0)_78%,rgba(242,183,5,0.22)_100%)] mix-blend-soft-light" />
+          {/* Neutral darken: enough at the top for the nav, light over the house, heaviest
+              at the bottom where the gold type sits */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.12)_28%,rgba(0,0,0,0.18)_52%,rgba(0,0,0,0.72)_100%)]" />
+          {/* Warm amber at the sides, so the gold title and button belong to the picture.
+              Wide screens only: in the narrow phone crop the sides are blue sky, which
+              the amber turns olive green. */}
+          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(150,92,10,0.7)_0%,rgba(150,92,10,0)_28%,rgba(150,92,10,0)_72%,rgba(150,92,10,0.7)_100%)] mix-blend-multiply md:block" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(242,183,5,0.22)_0%,rgba(242,183,5,0)_22%,rgba(242,183,5,0)_78%,rgba(242,183,5,0.22)_100%)] mix-blend-soft-light md:block" />
 
           <div className="relative z-10 px-6 text-center">
             <h1
-              className="hero-in font-heading font-light uppercase leading-[1.1] tracking-[0.08em] text-[2.1rem] sm:text-5xl lg:text-6xl xl:text-7xl text-[#f8d26a] [text-wrap:balance] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
+              className="hero-in font-raleway font-light uppercase leading-[1.1] tracking-[0.08em] text-[2.1rem] sm:text-5xl lg:text-6xl xl:text-7xl text-[#f8d26a] [text-wrap:balance] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
               style={{ animationDelay: '0.1s' }}
             >
               Queen&rsquo;s Solar Design Team
@@ -75,12 +82,7 @@ export default function Home() {
               <span>Sustain</span>
             </p>
             <div className="hero-in mt-10" style={{ animationDelay: '0.5s' }}>
-              <Link
-                href="/team#join"
-                className="inline-flex min-h-11 items-center rounded-lg bg-gold px-10 py-3.5 font-display text-sm font-medium uppercase tracking-[0.28em] text-ink shadow-[0_6px_24px_rgba(30,17,3,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#fff3d9] active:translate-y-0 active:scale-[0.98]"
-              >
-                Join
-              </Link>
+              <JoinMenu />
             </div>
           </div>
         </section>
@@ -100,14 +102,14 @@ export default function Home() {
                 <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </Link>
             </div>
-            <Link href="/projects" className="group block overflow-hidden rounded-lg" aria-label="See our projects">
+            <Link href="/team" className="group block overflow-hidden rounded-lg" aria-label="Meet the team">
               <Image
                 src={IMAGES.whoWeAre.src}
                 alt={IMAGES.whoWeAre.alt}
-                width={1200}
-                height={1600}
+                width={1080}
+                height={810}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[4/5] w-full object-cover object-[center_40%] transition-transform duration-500 group-hover:scale-[1.03]"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </Link>
           </div>
@@ -121,9 +123,9 @@ export default function Home() {
                 src={IMAGES.qsec.src}
                 alt={IMAGES.qsec.alt}
                 width={1200}
-                height={1200}
+                height={1600}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="aspect-[4/5] w-full object-cover object-[center_40%] transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </Link>
             <div className="order-first md:order-none">
@@ -141,12 +143,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Facts */}
-        <section className="bg-ink py-14 md:py-20 text-white">
+        {/* Facts. Light on purpose: the only dark band below the hero is the footer */}
+        <section className="bg-white py-14 md:py-20 text-ink">
           <dl className="mx-auto grid max-w-6xl grid-cols-3 gap-4 px-6 text-center md:gap-12">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="font-display text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/60">{f.label}</dt>
+                <dt className="font-display text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-ink/60">{f.label}</dt>
                 <dd className="mt-2 md:mt-3 font-heading text-4xl md:text-5xl font-light tracking-wide">{f.value}</dd>
               </div>
             ))}

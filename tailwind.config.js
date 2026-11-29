@@ -9,6 +9,7 @@ module.exports = {
       fontFamily: {
         display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'ui-serif', 'Georgia', 'serif'],
+        raleway: ['var(--font-raleway)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         // Redesign palette (docs/design-direction.md): ink + one gold accent + light surfaces

@@ -1,6 +1,7 @@
 "use client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import EmailLink from "@/components/EmailLink";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import {ScrollTrigger, SplitText} from "gsap/all";
@@ -273,12 +274,7 @@ export default function About() {
               </p>
               <p className="text-lg text-gray-700">
                 Contact us at{" "}
-                <a
-                  href="mailto:director.qsdt@engsoc.queensu.ca"
-                  className="text-solar-green hover:text-solar-dark-green hover:underline font-semibold"
-                >
-                  director.qsdt@engsoc.queensu.ca
-                </a>{" "}
+                <EmailLink className="text-solar-green hover:text-solar-dark-green hover:underline font-semibold" />{" "}
                 or visit our team page to learn more.
               </p>
             </section>

@@ -1,6 +1,6 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Inter, Jost, Fraunces } from 'next/font/google'
+import { Inter, Jost, Fraunces, Raleway } from 'next/font/google'
 import { CONTACT_EMAIL, OTHER_NAMES, SHORT_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS } from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -13,6 +13,8 @@ const fraunces = Fraunces({
   axes: ['opsz'],
   variable: '--font-heading',
 })
+// Sans for the team name in the home-page hero (`font-raleway`)
+const raleway = Raleway({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-raleway' })
 
 export const metadata: Metadata = {
   // Lets Next turn relative URLs (sitemap, Open Graph) into full ones
@@ -81,7 +83,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} ${jost.variable} ${fraunces.variable}`}>
+      <body className={`${inter.className} ${jost.variable} ${fraunces.variable} ${raleway.variable}`}>
         <script
           type="application/ld+json"
           // Escape "<" so no value can close the script tag early

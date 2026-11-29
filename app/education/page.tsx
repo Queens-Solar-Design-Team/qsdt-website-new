@@ -2,6 +2,7 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import EmailLink from '@/components/EmailLink'
 import { useState } from 'react'
 
 interface Topic {
@@ -165,7 +166,7 @@ export default function Education() {
                 Looking for more information about solar energy? We offer workshops, presentations, and educational materials for students, educators, and community members.
               </p>
               <p className="text-lg text-gray-700">
-                Contact us at <a href="mailto:director.qsdt@engsoc.queensu.ca" className="text-solar-green hover:text-solar-dark-green hover:underline font-semibold">director.qsdt@engsoc.queensu.ca</a> to schedule a presentation or request materials.
+                Contact us at <EmailLink className="text-solar-green hover:text-solar-dark-green hover:underline font-semibold" /> to schedule a presentation or request materials.
               </p>
             </div>
           </div>
