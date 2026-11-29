@@ -8,9 +8,16 @@ module.exports = {
     extend: {
       fontFamily: {
         display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-heading)', 'ui-serif', 'Georgia', 'serif'],
+        heading: ['var(--font-heading)', 'Raleway', 'sans-serif'],
       },
       colors: {
+          // Navy and Gold Colors
+        'navy': '#17253B',
+        'dark-navy': '#101B2C',
+        'light-navy': '#243B5A',
+        'gold': '#F4C542',
+        'light-gold': '#FFF8DF',
+        'off-white': '#F3F5F8',
         // Redesign palette (docs/design-direction.md): ink + one gold accent + light surfaces
         'ink': '#1b1d1a',
         'gold': '#f2b705',

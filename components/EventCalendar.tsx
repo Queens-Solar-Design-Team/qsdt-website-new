@@ -7,7 +7,7 @@ import themePlugin from "@fullcalendar/react/themes/pulse";
 
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/pulse/theme.css";
-import "@fullcalendar/react/themes/pulse/palettes/green.css";
+import "@fullcalendar/react/themes/pulse/palettes/blue.css";
 
 interface CalendarEvent {
   id: string;
@@ -49,34 +49,52 @@ export default function EventCalendar() {
 
   return (
     <div>
-        <h2 className="text-2xl font-bold text-solar-dark-green mb-4">   </h2>
-        <h2 className="text-2xl font-bold text-solar-dark-green mb-4"> Event Calendar </h2>
-      <FullCalendar
-        plugins={[themePlugin, dayGridPlugin, interactionPlugin]}
-        initialView="dayGridMonth"
-        headerToolbar={{
-          left: "prev,next today",
-          center: "title",
-          right: "dayGridMonth,dayGridWeek,dayGridDay",
-        }}
-        events={events}
-        eventClick={handleEventClick}
-        height="auto"
-        aspectRatio={1.8}
-      />
+      <section className="bg-gradient-to-br from-off-white to-white py-20">
+        <div className="container mx-auto max-w-6xl px-6">
+          <div className="mb-10 text-center">
+            <h2 className="text-4xl font-bold text-dark-navy md:text-5xl">
+              Upcoming Events
+            </h2>
+          </div>
+          <div className="rounded-2xl border border-light-navy bg-white p-4 shadow-lg md:p-8">
+            <h2 className="mb-4 text-2xl font-bold text-dark-navy">
+              Event Calendar
+            </h2>
+            <FullCalendar
+              plugins={[themePlugin, dayGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              headerToolbar={{
+                left: "prev,next today",
+                center: "title",
+                right: "dayGridMonth,dayGridWeek,dayGridDay",
+              }}
+              events={events}
+              eventClick={handleEventClick}
+              height="auto"
+              aspectRatio={1.8}
+            />
 
-      {selectedEvent && (
-        <div className="popup-overlay" onClick={() => setSelectedEvent(null)}>
-          <div className="event-popup" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setSelectedEvent(null)}>×</button>
+            {selectedEvent && (
+              <div
+                className="popup-overlay"
+                onClick={() => setSelectedEvent(null)}
+              >
+                <div
+                  className="event-popup"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button onClick={() => setSelectedEvent(null)}>×</button>
 
-            <h2>{selectedEvent.title}</h2>
-            <p>{selectedEvent.description}</p>
-            <p>Location: {selectedEvent.location}</p>
-            <p>Date: {selectedEvent.start}</p>
+                  <h2>{selectedEvent.title}</h2>
+                  <p>{selectedEvent.description}</p>
+                  <p>Location: {selectedEvent.location}</p>
+                  <p>Date: {selectedEvent.start}</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      )}
+      </section>
     </div>
   );
 }
