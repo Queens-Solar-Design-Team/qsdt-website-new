@@ -92,7 +92,7 @@ export default function About() {
             <div className="grid items-center gap-10 md:grid-cols-2">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl shadow-xl">
                 <Image
-                  src="/images/qsec.jpg"
+                  src="/images/gemini.jpg"
                   alt="Queen's Solar Design Team"
                   fill
                   className="object-cover"
