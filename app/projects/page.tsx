@@ -2,6 +2,7 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import EmailLink from '@/components/EmailLink'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
@@ -135,7 +136,7 @@ export default function Projects() {
                 Our projects are made possible through the generous support of sponsors and the Queen's University community.
               </p>
               <p className="text-lg">
-                Interested in sponsoring a project? Contact us at <a href="mailto:director.qsdt@engsoc.queensu.ca" className="text-gold hover:underline font-semibold">director.qsdt@engsoc.queensu.ca</a>
+                Interested in sponsoring a project? Contact us at <EmailLink className="text-gold hover:underline font-semibold" />
               </p>
             </div>
           </div>

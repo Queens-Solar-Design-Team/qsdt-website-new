@@ -2,8 +2,11 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import EmailLink from '@/components/EmailLink'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useParams } from 'next/navigation'
+import { isLocalImage } from '@/lib/images'
 import { useState, useEffect } from 'react'
 
 interface Project {
@@ -157,15 +160,32 @@ export default function ProjectDetail() {
                       tabIndex={0}
                       aria-label={`View ${project.title} image ${index + 1} in full screen`}
                     >
-                      <img 
-                        src={image} 
-                        alt={`${project.title} ${index + 1}`}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          console.error('Image failed to load:', image);
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
+                      {/* Our own photos are resized to the ~400 px tile by next/image (the
+                          originals are up to 2 MB); links from other sites stay a plain <img> */}
+                      {isLocalImage(image) ? (
+                        <Image
+                          src={image}
+                          alt={`${project.title} ${index + 1}`}
+                          fill
+                          sizes="(min-width: 768px) 410px, 100vw"
+                          className="object-cover"
+                          onError={(e) => {
+                            console.error('Image failed to load:', image);
+                            (e.target as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={image}
+                          alt={`${project.title} ${index + 1}`}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            console.error('Image failed to load:', image);
+                            (e.target as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      )}
                     </div>
                   ))}
                 </div>
@@ -196,17 +216,29 @@ export default function ProjectDetail() {
                 >
                   ×
                 </button>
-                <img 
-                  src={selectedImage} 
-                  alt="Full screen view"
-                  className="max-w-full max-h-full object-contain"
-                  onClick={(e) => e.stopPropagation()}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      setSelectedImage(null);
-                    }
-                  }}
-                />
+                {/* Full screen: next/image picks a screen-sized version (e.g. 1920 px
+                    WebP) instead of the full original. The 2400 sizes are only a hint;
+                    w-auto/h-auto + max-w/max-h keep the photo's real shape */}
+                {isLocalImage(selectedImage) ? (
+                  <Image
+                    src={selectedImage}
+                    alt="Full screen view"
+                    width={2400}
+                    height={2400}
+                    sizes="100vw"
+                    loading="eager"
+                    className="h-auto max-h-full w-auto max-w-full object-contain"
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={selectedImage}
+                    alt="Full screen view"
+                    className="max-w-full max-h-full object-contain"
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                )}
               </div>
             )}
 
@@ -227,12 +259,9 @@ export default function ProjectDetail() {
                 Want to know more about this project or get involved? Contact us!
               </p>
               <div className="flex gap-4 justify-center">
-                <a 
-                  href="mailto:director.qsdt@engsoc.queensu.ca" 
-                  className="bg-gold text-dark-navy px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg"
-                >
+                <EmailLink className="inline-block bg-gold text-dark-navy px-6 py-3 rounded-lg font-semibold hover:bg-solar-orange transition shadow-lg">
                   Contact Us
-                </a>
+                </EmailLink>
                 <Link 
                   href="/projects" 
                   className="border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-dark-navy transition backdrop-blur-sm bg-white/10"
