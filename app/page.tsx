@@ -10,13 +10,15 @@ import { projects } from '@/data/projects'
 const IMAGES = {
   // 1. Hero: the full-screen photo behind the title and JOIN button. QSEC as it is now,
   //    with the wrap-around glass railing and the solar thermal collector on the front
-  //    wall (replaced qsec.jpg, which predates both, 29 Nov 2026).
+  //    wall, in late-afternoon light with the limestone tower behind. 2048 px wide
+  //    (the earlier copy was 1600, from a messaging app).
   hero: {
-    src: '/images/qsec-railing-solar-thermal.jpg',
+    src: '/images/qsec-golden-hour.jpg',
     alt: "The Queen's Solar Education Centre, with rooftop solar panels, a solar thermal collector on its front wall and a glass railing around the deck",
   },
-  // 2. "Who we are" section: the 2026–27 executive team on a rooftop. Landscape, 4:3 frame.
-  whoWeAre: { src: '/images/exec-team-2026.jpg', alt: "The 2026–27 Queen's Solar Design Team executive team" },
+  // 2. "Who we are" section: the 2026–27 executive team on a rooftop. Landscape, 4:3 frame,
+  //    cropped from the full-size photo (the earlier copy came from the Instagram post).
+  whoWeAre: { src: '/images/exec-team-2026-rooftop.jpg', alt: "The 2026–27 Queen's Solar Design Team executive team" },
   // 3. "The Solar Education Centre" section: QSEC's rooftop solar array (photo 16). Portrait, 4:5 frame.
   qsec: { src: '/images/rooftop-solar.jpg', alt: "QSEC's rooftop solar panels in full sun, with campus behind" },
 }
@@ -53,7 +55,7 @@ export default function Home() {
             sizes="100vw"
             // Phones: keep the house (and the collector between its windows) in the narrow crop.
             // Wide screens: trim the parking lot rather than the sky.
-            className="object-cover object-[44%_50%] md:object-[center_55%]"
+            className="object-cover object-[40%_50%] md:object-[center_55%]"
           />
           {/* Neutral darken: enough at the top for the nav, light over the house, heaviest
               at the bottom where the gold type sits */}
@@ -106,8 +108,8 @@ export default function Home() {
               <Image
                 src={IMAGES.whoWeAre.src}
                 alt={IMAGES.whoWeAre.alt}
-                width={1080}
-                height={810}
+                width={1248}
+                height={936}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
