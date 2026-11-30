@@ -20,17 +20,24 @@ interface CalendarEvent {
 const events: CalendarEvent[] = [
   {
     id: "1",
-    title: "Event 1",
-    start: "2026-11-30T14:00:00",
-    description: "Sample Event with time",
-    location: "Location",
+    title: "Third General Meeting",
+    start: "2026-11-30T19:00:00",
+    description: "Hear status updates from project teams and participate in our interactive solar activity",
+    location: "BMH 313",
   },
   {
     id: "2",
-    title: "Event 2",
-    start: "2026-11-29",
-    description: "Sample Event all day",
-    location: "Location",
+    title: "Solar Calorimetry Lab Tour",
+    start: "2026-11-14",
+    description: "Presentation on solar energy, followed by a guided lab tour!",
+    location: "McLaughlin Hall, 3rd Floor",
+  },
+    {
+    id: "3",
+    title: "Second General Meeting",
+    start: "2026-11-09T19:00:00",
+    description: "Learn from our project teams as they present their fantastic projects!",
+    location: "Kingston Hall Room 301",
   },
 ];
 

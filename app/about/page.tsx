@@ -3,7 +3,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EmailLink from "@/components/EmailLink";
-import EventCalendar from "@/components/EventCalendar";
 import Image from "next/image";
 
 export default function About() {
@@ -304,8 +303,6 @@ export default function About() {
           </p>
         </section>
       </main>
-
-      <EventCalendar />
 
       <Footer />
     </>
