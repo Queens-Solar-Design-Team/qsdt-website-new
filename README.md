@@ -132,11 +132,11 @@ The three home-page photos are set in the `IMAGES` constant at the top of `app/p
 
 | Key | Where it appears | Current file |
 | --- | --- | --- |
-| `hero` | Full-screen photo behind the title | `/images/qsec-railing-solar-thermal.jpg` (QSEC with the glass railing and solar thermal collector) |
-| `whoWeAre` | Beside "Who we are" (4:3 frame) | `/images/exec-team-2026.jpg` (2026–27 executive team) |
+| `hero` | Full-screen photo behind the title | `/images/qsec-golden-hour.jpg` (QSEC with the glass railing and solar thermal collector, limestone tower behind) |
+| `whoWeAre` | Beside "Who we are" (4:3 frame) | `/images/exec-team-2026-rooftop.jpg` (2026–27 executive team) |
 | `qsec` | Beside "The Solar Education Centre" (tall 4:5 frame) | `/images/rooftop-solar.jpg` |
 
-To change one, add the image to `public/images/`, update its `src`, and write an `alt` that describes the new photo. `next/image` resizes and compresses automatically. If the new photo has a different shape, change the `width`/`height` and the `aspect-[…]` class on its `<Image>` too. On phones the hero is cropped to a narrow column; the `object-[44%_50%]` class on the hero image controls which part stays in view (`md:object-[center_55%]` on wider screens).
+To change one, add the image to `public/images/`, update its `src`, and write an `alt` that describes the new photo. `next/image` resizes and compresses automatically. If the new photo has a different shape, change the `width`/`height` and the `aspect-[…]` class on its `<Image>` too. On phones the hero is cropped to a narrow column; the `object-[40%_50%]` class on the hero image controls which part stays in view (`md:object-[center_55%]` on wider screens).
 
 The hero text sits in the lower third of the photo (over the parking lot) so it doesn't cover the house. A new hero photo needs a plain area there too, or move the text back to the centre (`justify-end` → `justify-center` on the hero `<section>`).
 
